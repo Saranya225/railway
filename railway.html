@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Railway Management System</title>
+<style>
+body {
+margin: 0;
+padding: 0;
+font-family: Arial, sans-serif;
+background-color: #f4f4f9;
+background-image: url('https://thumbs.dreamstime.com/b/train-travels-indian-countryside- crowded-going-though-landscape-ai-generative-336030686.jpg ');
+background-size: cover;
+background-repeat: no-repeat;
+background-position: center;
+color: #333;
+}
+.container {
+width: 100%;
+max-width: 1200px;
+margin: 50px auto;
+padding: 20px;
+background: rgba(255, 255, 255, 0.9);
+border-radius: 10px;
+box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+h1 {
+text-align: center;
+font-size: 2rem;
+font-weight: bold;
+margin-bottom: 20px;
+}
+.form-group {
+margin-bottom: 15px;
+}
+label {
+display: block;
+margin-bottom: 5px;
+font-weight: bold;
+}
+input, select, button {
+width: 100%;
+padding: 10px;
+border: 1px solid #ccc;
+border-radius: 5px;
+font-size: 1rem;
+}
+button {
+background: #007bff;
+color: white;
+border: none;
+cursor: pointer;
+}
+button:hover {
+background: #0056b3;
+}
+.dashboard {
+display: flex;
+}
+.sidebar {
+width: 20%;
+background: #f8f9fa;
+padding: 20px;
+border-right: 1px solid #ddd;
+}
+.sidebar button {
+width: 100%;
+margin-bottom: 10px;
+background: #007bff;
+color: white;
+}
+.content {
+width: 80%;
+padding: 20px;
+}
+.hidden {
+display: none;
+}
+.booking-details {
+margin-top: 20px;
+padding: 15px;
+background: #f9f9f9;
+border: 2px solid #ddd;
+border-radius: 5px;
+}
+.no-trains-message {
+color: red;
+font-weight: bold;
+text-align: center;
+margin-top: 20px;
+}
+.back-btn {
+background: #ffc107;
+margin-top: 10px;
+}
+.back-btn:hover {
+background: #e0a800;
+}
+.qr-code {
+margin-top: 20px;
+text-align: center;
+}
+table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 15px;
+}
+th, td {
+border: 1px solid #ddd;
+padding: 8px;
+text-align: left;
+}
+th {
+background-color: #f4f4f9;
+}
+</style>
+</head>
+<body>
+<!-- Login Page -->
+<div class="container" id="loginPage">
+<h1>Login to Railway Management System</h1>
+<div class="form-group">
+<label for="username">Username:</label>
+<input type="text" id="username" placeholder="Enter your username">
+</div>
+<div class="form-group">
+<label for="password">Password:</label>
+<input type="password" id="password" placeholder="Enter your password">
+</div>
+<button onclick="login()">Login</button>
+</div>
+<!-- Dashboard -->
+<div class="container hidden" id="dashboard">
+<h1 id="dashboardTitle">Dashboard</h1>
+<div class="dashboard">
+<!-- Sidebar -->
+<div class="sidebar">
+<button onclick="showSection('trainEnquiry')">Train Enquiry</button>
+<button onclick="showSection('bookTicket')">Book Ticket</button>
+<button onclick="showSection('cancelTicket')">Cancel Ticket</button>
+<button onclick="showSection('viewStatus')">View Ticket Status</button>
+<button onclick="showSection('bookingHistory')">Booking History</button>
+</div>
+<!-- Content -->
+<div class="content">
+<!-- Train Enquiry -->
+<div id="trainEnquiry" class="section hidden">
+<h2>Train Enquiry</h2>
+<div class="form-group">
+<label for="source">Source:</label>
+<select id="source">
+<option value="">Select Source</option>
+<option value="Trichy">Trichy</option>
+<option value="Karur">Karur</option>
+<option value="Chennai">Chennai</option>
+<option value="Coimbatore">Coimbatore</option>
+<option value="Madurai">Madurai</option>
+</select>
+</div>
+<div class="form-group">
+<label for="destination">Destination:</label>
+<select id="destination">
+<option value="">Select Destination</option>
+<option value="Chennai">Chennai</option>
+<option value="Coimbatore">Coimbatore</option>
+<option value="Trichy">Trichy</option>
+<option value="Karur">Karur</option>
+<option value="Madurai">Madurai</option>
+</select>
+</div>
+<button onclick="searchTrains()">Search Trains</button>
+<div id="trainDetails" class="hidden">
+<h3>Available Trains</h3>
+<p><strong>Train Number:</strong> <span id="trainNumberDisplay"></span></p>
+<p><strong>Train Name:</strong> <span id="trainNameDisplay"></span></p>
+<p><strong>Source:</strong> <span id="sourceDisplay"></span></p>
+<p><strong>Destination:</strong> <span id="destinationDisplay"></span></p>
+<p><strong>Departure Time:</strong> <span id="departureTimeDisplay"></span></p>
+<p><strong>Arrival Time:</strong> <span id="arrivalTimeDisplay"></span></p>
+<p><strong>Available Seats:</strong> <span id="availableSeatsDisplay"></span></p>
+<p><strong>Price Per Seat:</strong> $<span id="pricePerSeatDisplay"></span></p>
+<button onclick="showBookingForm()">Book Now</button>
+<button class="back-btn" onclick="goBackToEnquiry()">Back</button>
+</div>
+<div id="noTrainsMessage" class="no-trains-message hidden">
+No trains found for this route.
+<button class="back-btn" onclick="goBackToEnquiry()">Back</button>
+</div>
+</div>
+<!-- Book Ticket -->
+<div id="bookTicket" class="section hidden">
+<h2>Book Ticket</h2>
+<div class="form-group">
+<label for="passengerName">Passenger Name:</label>
+<input type="text" id="passengerName" placeholder="Enter passenger name">
+</div>
+<div class="form-group">
+<label for="passengerPhone">Phone Number:</label>
+<input type="tel" id="passengerPhone" maxlength="10" placeholder="Enter 10-digit phone number">
+</div>
+<div class="form-group">
+<label for="numberOfSeats">Number of Seats Needed:</label>
+<input type="number" id="numberOfSeats" min="1" placeholder="Enter number of seats needed">
+</div>
+<div class="form-group">
+<label for="bookingDate">Booking Date:</label>
+<input type="date" id="bookingDate">
+</div>
+<button onclick="bookTicket()">Book Ticket</button>
+<button class="back-btn" onclick="goBackToEnquiry()">Back</button>
+</div>
+<!-- Continue Rest of HTML EXACTLY -->
+...
